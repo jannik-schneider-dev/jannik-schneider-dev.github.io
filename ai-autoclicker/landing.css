@@ -1,0 +1,142 @@
+/* Landing page only (index.html, de/index.html). The legal pages keep using style.css alone. Colors = the app's dark
+   palette (src/shared/theme/palettes.ts). No web fonts, no external requests. */
+:root {
+  --panel2: #1c2540;
+  --line: #2a3557;
+  --accent2: #22d3ee;
+  --coin: #fbbf24;
+  --good: #22c55e;
+  --soft: #c7cdea;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body.landing { overflow-x: clip; }
+.landing main { max-width: none; padding: 0; }
+.landing a { color: var(--accent2); }
+.landing a:focus-visible, .landing summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text) !important; text-decoration: none; font-weight: 700; font-size: 17px; }
+.brand img { border-radius: 10px; }
+.lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; font-size: 14px; color: var(--soft) !important; }
+
+/* Hero */
+.hero { position: relative; padding: 28px 0 40px; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: -80px -16px auto; height: 520px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(124, 92, 255, .32), transparent 70%),
+              radial-gradient(closest-side at 70% 30%, rgba(34, 211, 238, .16), transparent 70%); }
+.hero-icon { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 12px 40px rgba(124, 92, 255, .35); }
+.hero h1 { font-size: clamp(34px, 8.5vw, 60px); line-height: 1.05; letter-spacing: -.02em; margin: 18px 0 14px; }
+.grad { background: linear-gradient(90deg, var(--accent2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: clamp(17px, 4.4vw, 20px); color: var(--soft); max-width: 640px; margin: 0 auto 22px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+.btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+.btn-soon { background: var(--panel2); color: var(--soft); border: 1px solid var(--line); cursor: default; }
+.btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--text) !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 0; padding: 0; list-style: none; }
+.chips li { color: var(--soft); font-size: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(124, 92, 255, .14); border: 1px solid rgba(124, 92, 255, .35); }
+
+/* Sections */
+.landing section { padding: 36px 0; }
+.landing h2 { font-size: clamp(24px, 6vw, 34px); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 8px; }
+.sub { margin: 0 0 22px; max-width: 680px; }
+.eyebrow { display: block; color: var(--accent2); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+
+/* How it works */
+.steps { display: grid; gap: 14px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
+.steps li { counter-increment: s; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 20px 72px; }
+.steps li::before { content: counter(s); position: absolute; left: 20px; top: 20px; width: 36px; height: 36px; border-radius: 12px;
+  display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), #5b3fe0); }
+.steps h3, .feat h3 { margin: 0 0 4px; font-size: 18px; color: var(--text); }
+.steps p, .feat p { margin: 0; }
+
+/* Phones: the Play button comes first, above the icon; the one in the hero CTA row shows from 720px on */
+.play-top { margin: 0 0 22px; }
+.play-top .btn { width: 100%; max-width: 360px; }
+.play-main { display: none; }
+
+/* Worked example: input screenshots + prompt -> the script the AI returned */
+.demo { display: grid; gap: 16px; margin-bottom: 28px; }
+.demo h3 { margin: 0 0 12px; font-size: 18px; color: var(--text); }
+.demo .tag { font-size: 12px; font-weight: 700; color: var(--coin); margin-left: 6px; white-space: nowrap; }
+.demo-in, .demo-out { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; min-width: 0; }
+.demo-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.demo-shots figure { margin: 0; }
+.demo-shots img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+.demo-shots figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; }
+.demo-prompt { margin: 14px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--panel2); border-radius: 0 12px 12px 0; color: var(--soft); font-size: 15px; }
+.script { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.script-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 2px 4px 10px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.script-head b { color: var(--text); }
+.script-head span { color: var(--muted); font-size: 14px; }
+.sl, .sl ol { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+.sl > li { counter-increment: st; }
+.sl li { margin: 6px 0; }
+.sl > li > .k::before { content: counter(st); display: inline-block; min-width: 20px; color: var(--muted); font-size: 13px; font-weight: 700; margin-right: 4px; }
+.sl li { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; color: var(--soft); font-size: 15px; }
+.sl li > ol { grid-column: 2; border-left: 2px solid var(--line); padding-left: 10px; margin-top: -2px; }
+.sl small { display: block; color: var(--muted); font-size: 13px; }
+.sl b { color: var(--text); }
+.script-note { margin: 10px 4px 2px; font-size: 14px; }
+.shots-h { margin: 0 0 12px; font-size: 18px; color: var(--text); }
+
+/* Screenshots: swipe strip on phones, row on desktop */
+.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 12px; margin: 0 -16px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.shots figure { flex: 0 0 68%; max-width: 260px; margin: 0; scroll-snap-align: center; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); }
+.shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+/* Features */
+.feats { display: grid; gap: 12px; }
+.feat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.feat .ic { font-size: 22px; line-height: 1; display: block; margin-bottom: 10px; }
+.feat .tag { font-size: 12px; font-weight: 700; color: var(--coin); margin-left: 6px; white-space: nowrap; }
+
+/* Pricing */
+.plans { display: grid; gap: 14px; }
+.plan { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.plan.pro { border-color: rgba(124, 92, 255, .7); background: linear-gradient(180deg, rgba(124, 92, 255, .16), var(--panel) 60%); }
+.plan h3 { margin: 0 0 6px; font-size: 20px; color: var(--text); }
+.plan ul { margin: 10px 0 0; padding-left: 20px; }
+.plan li { margin: 6px 0; }
+.coin { color: var(--coin); font-weight: 700; }
+.note { font-size: 14px; }
+
+/* FAQ */
+.faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; margin: 10px 0; }
+.faq summary { cursor: pointer; list-style: none; min-height: 48px; padding: 14px 48px 14px 18px; position: relative; font-weight: 600; color: var(--text); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--accent2); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0; padding: 0 18px 16px; }
+
+/* Bottom CTA + footer */
+.final { text-align: center; }
+.final .card { padding: 28px 20px; }
+.foot { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 28px; padding-bottom: 48px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 -10px 18px; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 10px; }
+.foot h2 { font-size: 18px; margin: 18px 0 4px; }
+.foot .card { margin-top: 8px; }
+
+@media (min-width: 720px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .feats { grid-template-columns: repeat(2, 1fr); }
+  .plans { grid-template-columns: 1fr 1fr; }
+  .shots { margin: 0; padding: 4px 0 12px; }
+  .shots figure { flex-basis: 220px; }
+  .hero { padding: 48px 0 56px; }
+  .play-top { display: none; }
+  .play-main { display: inline-flex; }
+}
+@media (min-width: 900px) {
+  .demo { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 1000px) {
+  .feats { grid-template-columns: repeat(3, 1fr); }
+  .shots { overflow: visible; justify-content: space-between; }
+  .shots figure { flex: 1 1 0; }
+}
