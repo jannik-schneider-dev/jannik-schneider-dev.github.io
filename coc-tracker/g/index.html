@@ -31,6 +31,7 @@
   <p>Du bist zu einer Gruppe eingeladen.<br><span class="muted">You are invited to a group.</span></p>
   <div id="code" class="code"></div>
   <a id="open" class="btn hidden" href="#">In der App öffnen / Open in the app</a>
+  <a id="web" class="btn alt hidden" href="#">Im Browser öffnen / Open in the browser</a>
   <a id="play" class="btn alt" href="https://play.google.com/store/apps/details?id=com.jnik05.coctracker&amp;referrer=utm_source%3Dgroup-link">TH Tracker bei Google Play / on Google Play</a>
   <p class="muted">Noch keine App? Installiere sie, öffne dann diesen Link noch einmal – oder gib den Code in der App unter „Gruppen“ ein. Beitreten geht mit einem bestätigten Spieler-Tag.</p>
   <p class="muted">No app yet? Install it, then open this link again – or enter the code in the app under "Groups". Joining takes a verified player tag.</p>
@@ -59,6 +60,17 @@
       open.href = 'coctracker://' + path;
     }
     open.classList.remove('hidden');
+    // the web app sits next to this page on the own domain (not on the old github.io address)
+    if (!/^\/coc-tracker\//.test(location.pathname)) {
+      var web = document.getElementById('web');
+      web.href = '/' + path;
+      web.classList.remove('hidden');
+      // on a computer the phone app cannot open: the browser is the way in
+      if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent)) {
+        open.classList.add('hidden');
+        web.classList.remove('alt');
+      }
+    }
     if (validToken) {
       // name and size of the group (private groups too - the token is the invite); the key is the public one of the app
       fetch('https://bzbzluyjiirpgedqmrac.supabase.co/rest/v1/rpc/group_by_link', {

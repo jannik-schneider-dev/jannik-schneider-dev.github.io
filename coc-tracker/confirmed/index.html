@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoC Tracker – E-Mail bestätigt</title>
+<title>TH Tracker – E-Mail bestätigt</title>
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #121a26; color: #f4f7fb;
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #121a26; color: #f4f7fb;
          font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .card { max-width: 460px; margin: 16px; background: #1d2838; border: 2px solid #070b12; border-radius: 16px; padding: 28px 24px; text-align: center; }
   h1 { color: #f6c443; margin: 0 0 8px; font-size: 1.5rem; }
@@ -29,6 +29,16 @@
     document.getElementById('de').style.display = 'none';
     document.getElementById('en').style.display = 'none';
     document.getElementById('err').style.display = 'block';
+  }
+</script>
+<script>
+  // on thtracker.jnik.dev the web app sits next to this page: offer it (not on the old github.io address)
+  if (!/^\/coc-tracker\//.test(location.pathname)) {
+    var a = document.createElement('a');
+    a.href = '/login';
+    a.textContent = 'Zur Web-App / Open the web app';
+    a.style.cssText = 'display:block;margin-top:16px;padding:12px 16px;border-radius:12px;background:#2f6fbe;color:#fff;font-weight:700;text-decoration:none;text-align:center';
+    document.querySelector('.card').appendChild(a);
   }
 </script>
 </body>
