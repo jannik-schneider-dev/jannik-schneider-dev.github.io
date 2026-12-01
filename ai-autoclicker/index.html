@@ -66,45 +66,15 @@
     <section id="demo" aria-labelledby="demo-h">
       <span class="eyebrow">A real example</span>
       <h2 id="demo-h">See it in action</h2>
-      <p class="sub">A real result from our tests: three screenshots of a test game and one paragraph. Complex mode built this script in about a minute – shown as it came back, nothing edited.</p>
-      <div class="demo">
-        <div class="demo-in">
-          <h3>You give it</h3>
-          <div class="demo-shots">
-            <figure><img src="img/demo-en-1.webp" alt="Picture 1: a list of daily quests, three with a yellow Claim button and three with a grey Go button" width="360" height="799" loading="lazy" decoding="async" /><figcaption>1 · Quests</figcaption></figure>
-            <figure><img src="img/demo-en-2.webp" alt="Picture 2: the inbox, three unread mails with a yellow Collect button" width="360" height="799" loading="lazy" decoding="async" /><figcaption>2 · Inbox</figcaption></figure>
-            <figure><img src="img/demo-en-3.webp" alt="Picture 3: the quest list with an All done banner on top" width="360" height="799" loading="lazy" decoding="async" /><figcaption>3 · All done</figcaption></figure>
-          </div>
-          <blockquote class="demo-prompt">“The game has daily quests (picture 1). Each one shows its progress, like 3/5. When a quest is finished its button says ‘Claim’, otherwise ‘Go’. Claim every finished quest, but never tap ‘Go’. Then go to the Inbox at the bottom (picture 2) and collect the attachment of every unread mail. When the Quests tab says ‘All done’ (picture 3), stop.”</blockquote>
-        </div>
-        <div class="demo-out">
-          <h3>The AI builds <span class="tag">complex mode · 68 s</span></h3>
-          <div class="script">
-            <div class="script-head"><b>Daily Quests &amp; Inbox</b><span>repeats every 2 s</span></div>
-            <ol class="sl">
-              <li><span class="k" aria-hidden="true">🔍</span><span>Find <b>all</b> “Claim” buttons <small>image cut from picture 1</small></span></li>
-              <li><span class="k" aria-hidden="true">🔁</span><span>For each one found</span>
-                <ol><li><span class="k" aria-hidden="true">👆</span><span>Tap it</span></li><li><span class="k" aria-hidden="true">⏱️</span><span>Wait 1 s</span></li></ol></li>
-              <li><span class="k" aria-hidden="true">❓</span><span>If the screen shows “All done”</span>
-                <ol><li><span class="k" aria-hidden="true">⏹️</span><span>Stop</span></li></ol></li>
-              <li><span class="k" aria-hidden="true">👆</span><span>Tap the text “Inbox”</span></li>
-              <li><span class="k" aria-hidden="true">⏳</span><span>Wait until “Inbox” shows at the top</span></li>
-              <li><span class="k" aria-hidden="true">🔍</span><span>Find <b>all</b> “Collect” buttons <small>image cut from picture 2</small></span></li>
-              <li><span class="k" aria-hidden="true">🔁</span><span>For each one found</span>
-                <ol><li><span class="k" aria-hidden="true">👆</span><span>Tap it</span></li><li><span class="k" aria-hidden="true">⏱️</span><span>Wait 1 s</span></li></ol></li>
-              <li><span class="k" aria-hidden="true">👆</span><span>Tap the text “Quests”</span></li>
-              <li><span class="k" aria-hidden="true">⏳</span><span>Wait until “Daily quests” shows</span></li>
-            </ol>
-            <p class="script-note">The grey “Go” buttons look different from “Claim”, so the image search never taps them. You can open and change every step.</p>
-          </div>
-        </div>
+      <p class="sub">One example from our tests: on the left what you give the AI, on the right the steps it built from it, shown in the app's editor. It is a real AI result; the app adds the waits and variable names. Tap a picture to enlarge it.</p>
+      <div class="pair zoom">
+        <figure><img src="img/shot-1.webp" alt="Create script screen with four screenshots added and a short description of what should happen" width="540" height="960" loading="lazy" decoding="async" /><figcaption>1 · You give it screenshots and a few sentences</figcaption></figure>
+        <figure><img src="img/shot-4.webp" alt="The script the AI built, as a list of steps in the editor: find and tap Start, wait, find every coin, tap each one" width="540" height="960" loading="lazy" decoding="async" /><figcaption>2 · It builds the steps – you can open and change each one</figcaption></figure>
       </div>
-      <h3 class="shots-h" id="shots-h">Inside the app</h3>
-      <div class="shots" tabindex="0" aria-label="App screenshots, swipe sideways">
-        <figure><img src="img/shot-1.webp" alt="Create script screen: screenshots added and a description of what the script should do" width="540" height="960" loading="lazy" decoding="async" /><figcaption>Describe it – the AI builds it</figcaption></figure>
+      <h3 class="shots-h" id="shots-h">More from the app</h3>
+      <div class="shots zoom" tabindex="0" aria-label="App screenshots, swipe sideways">
         <figure><img src="img/shot-2.webp" alt="Floating bar recording taps and swipes over a test page" width="540" height="960" loading="lazy" decoding="async" /><figcaption>Record taps &amp; swipes</figcaption></figure>
         <figure><img src="img/shot-3.webp" alt="Recognized elements and the screen map of a script" width="540" height="960" loading="lazy" decoding="async" /><figcaption>Finds buttons &amp; images</figcaption></figure>
-        <figure><img src="img/shot-4.webp" alt="Floating editor with the steps of a script on top of another app" width="540" height="960" loading="lazy" decoding="async" /><figcaption>Edit where you use it</figcaption></figure>
         <figure><img src="img/shot-5.webp" alt="Add step menu with recognition, logic and flow steps" width="540" height="960" loading="lazy" decoding="async" /><figcaption>Text, images, conditions</figcaption></figure>
         <figure><img src="img/shot-6.webp" alt="Run log listing every step with its time and a number read from the screen" width="540" height="960" loading="lazy" decoding="async" /><figcaption>See what happened</figcaption></figure>
       </div>
@@ -151,7 +121,7 @@
           <h3>⭐ Pro <span class="tag">coming soon</span></h3>
           <ul>
             <li>No ads</li>
-            <li>10 AI scripts a day included</li>
+            <li>80 AI coins per 24 hours – e.g. 8 AI scripts or 1 complex one</li>
             <li>All community scripts included</li>
             <li>Up to 30 schedules</li>
           </ul>
@@ -193,5 +163,6 @@
   <p>Contact: <a href="mailto:aiautoclicker@jnik.dev">aiautoclicker@jnik.dev</a></p>
   <p class="credit">Hand in the logo: <a href="https://github.com/jdecked/twemoji">Twemoji</a> (© Twitter, Inc. and contributors), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored and extended.</p>
 </footer>
+<script src="landing.js" defer></script>
 </body>
 </html>

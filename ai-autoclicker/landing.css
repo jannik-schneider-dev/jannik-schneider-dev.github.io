@@ -140,3 +140,19 @@ body.landing { overflow-x: clip; }
   .shots { overflow: visible; justify-content: space-between; }
   .shots figure { flex: 1 1 0; }
 }
+
+/* Lightbox (landing.js): images inside .zoom open larger */
+.zoom img { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(5, 8, 18, .92); cursor: zoom-out; }
+.lb[hidden] { display: none; }
+.lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.lb-x { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); font-size: 28px; line-height: 1; cursor: pointer; }
+body.lb-open { overflow: hidden; }
+
+/* Example: input screen next to the AI's result */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 720px; margin: 0 auto 32px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); }
+.pair figcaption { font-size: 14px; color: var(--soft); text-align: center; margin-top: 8px; }
