@@ -27,14 +27,15 @@
 <div class="card">
   <h1 id="title">Neues Passwort</h1>
   <form id="form" hidden>
-    <p class="muted">Wähle ein neues Passwort für TH Tracker (mindestens 6 Zeichen). / Choose a new password (at least 6 characters).</p>
-    <input id="pw1" type="password" autocomplete="new-password" placeholder="Neues Passwort / New password" required minlength="6">
-    <input id="pw2" type="password" autocomplete="new-password" placeholder="Wiederholen / Repeat" required minlength="6">
+    <p class="muted">Wähle ein neues Passwort für TH Tracker (mindestens 10 Zeichen, mit Buchstaben und einer Zahl). / Choose a new password (at least 10 characters, with letters and a number).</p>
+    <input id="pw1" type="password" autocomplete="new-password" placeholder="Neues Passwort / New password" required minlength="10">
+    <input id="pw2" type="password" autocomplete="new-password" placeholder="Wiederholen / Repeat" required minlength="10">
     <button id="save" type="submit">Speichern / Save</button>
   </form>
   <p id="msg" class="msg"></p>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<!-- pinned version with its hash (SRI): a changed file on the CDN is refused -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   // The link from the email signs in for this one purpose (tokens in the URL) - then the new password is saved.
   const msg = document.getElementById('msg');
@@ -59,11 +60,16 @@
       e.preventDefault();
       const pw = document.getElementById('pw1').value;
       if (pw !== document.getElementById('pw2').value) return show('Die Passwörter sind verschieden. / The passwords differ.', 'err');
+      // the rule for new passwords (as in the app and the Supabase Auth settings)
+      if (pw.length < 10 || !/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) {
+        return show('Mindestens 10 Zeichen, mit Buchstaben und einer Zahl. / At least 10 characters, with letters and a number.', 'err');
+      }
       const button = document.getElementById('save');
       button.disabled = true;
       const { error } = await client.auth.updateUser({ password: pw });
       button.disabled = false;
-      if (error) return show(error.message, 'err');
+      // no raw server text on the page
+      if (error) return show('Das hat nicht geklappt. Fordere in der App einen neuen Link an. / That did not work - request a new link in the app.', 'err');
       form.hidden = true;
       document.getElementById('title').textContent = '✅ Passwort geändert';
       show('Geh zurück in die App und melde dich mit dem neuen Passwort an. / Go back to the app and sign in with the new password.', 'ok');
