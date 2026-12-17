@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TH Tracker – App holen / Get the app</title>
+<link rel="icon" href="../icon.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #121a26; color: #f4f7fb;
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { max-width: 460px; margin: 16px; background: #1d2838; border: 2px solid #070b12; border-radius: 16px; padding: 28px 24px; text-align: center; }
+  img.icon { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { color: #f6c443; margin: 8px 0 4px; font-size: 1.5rem; }
+  p { margin: 8px 0; }
+  .muted { color: #8d9db5; font-size: .9rem; }
+  .btn { display: block; margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: #f6c443; color: #1b1300; font-weight: 700;
+         text-decoration: none; }
+  .btn.alt { background: #2f6fbe; color: #fff; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="../icon.png" alt="TH Tracker">
+  <h1>TH Tracker</h1>
+  <p>Hol dir die App: Upgrade-Timer, Erinnerungen und Widgets auf dem Handy.<br><span class="muted">Get the app: upgrade timers, reminders and widgets on your phone.</span></p>
+  <a id="play" class="btn" href="#">Bei Google Play / on Google Play</a>
+  <a id="ios" class="btn alt hidden" href="#">Im App Store / on the App Store</a>
+  <p id="ios-soon" class="muted hidden">Die iPhone-App kommt bald in den App Store.<br>The iPhone app is coming to the App Store soon.</p>
+  <p class="muted"><a href="../" style="color:#8d9db5">Zur Web-App / To the web app</a></p>
+</div>
+<script>
+  // Switch: set to true once Apple has released the iPhone app (the same switch as APP_STORE_LIVE in src/core/config/site.ts).
+  var APP_STORE_LIVE = false;
+  var PLAY_ID = 'com.jnik05.coctracker';
+  var APPLE_URL = 'https://apps.apple.com/app/id6840120276';
+  // ?s=<source> says where the visitor came from (the QR code of the web app: web_qr) - it goes to the store as the
+  // campaign (Play: install referrer, App Store: ct), so the effect can be measured. Letters, digits and _ only.
+  var s = (new URLSearchParams(location.search).get('s') || 'get_page').toLowerCase();
+  if (!/^[a-z0-9_]{1,30}$/.test(s)) s = 'get_page';
+  var playUrl = 'https://play.google.com/store/apps/details?id=' + PLAY_ID + '&referrer=' + encodeURIComponent('utm_source=' + s);
+  var iosUrl = APPLE_URL + '?ct=' + s;
+  var ua = navigator.userAgent;
+  var android = /android/i.test(ua);
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  document.getElementById('play').href = playUrl;
+  if (APP_STORE_LIVE) {
+    document.getElementById('ios').href = iosUrl;
+    document.getElementById('ios').classList.remove('hidden');
+  } else {
+    document.getElementById('ios-soon').classList.remove('hidden');
+  }
+  // the phone knows its store: forward at once (the buttons stay as the way back if the store app does not open)
+  if (android) {
+    location.replace(playUrl);
+  } else if (ios && APP_STORE_LIVE) {
+    location.replace(iosUrl);
+  }
+</script>
+</body>
+</html>
